@@ -23,7 +23,12 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Test
-        run: python -m pytest -q
+        run: python -m pytest -q -rfE --tb=line 2>&1 | tee pytest.log; exit ${PIPESTATUS[0]}
+      - name: Report failing tests as annotations
+        if: failure()
+        run: |
+          grep -E "^(FAILED|ERROR) " pytest.log | head -20 | sed 's/^/::error title=pytest::/' || true
+          grep -E "^(E |[^ ]+\.py:[0-9]+: )" pytest.log | head -20 | sed 's/^/::warning title=pytest detail::/' || true
 
   frontend:
     name: Dashboard build
