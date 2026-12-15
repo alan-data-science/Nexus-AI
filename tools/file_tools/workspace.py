@@ -10,9 +10,16 @@ class ApprovalRequiredError(PermissionError):
 
 
 def resolve_workspace_path(workspace: str | Path, relative_path: str | Path) -> Path:
-    """Resolve a workspace-relative path and reject traversal outside its root."""
+    """Resolve a workspace-relative path and reject traversal outside its root.
+
+    Backslashes are treated as separators on every OS, so a Windows-style
+    path such as ``docs\\notes.md`` or ``..\\secret`` means the same thing
+    (and is checked the same way) on Linux, where ``\\`` is otherwise a
+    legal filename character.
+    """
     root = Path(workspace).expanduser().resolve(strict=True)
-    candidate = (root / relative_path).resolve()
+    normalized = str(relative_path).replace("\\", "/")
+    candidate = (root / normalized).resolve()
     try:
         candidate.relative_to(root)
     except ValueError as exc:

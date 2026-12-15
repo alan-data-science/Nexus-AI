@@ -8,7 +8,7 @@ against the indexed vocabulary.
 from __future__ import annotations
 
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from tools.file_tools.workspace import read_workspace_file, resolve_workspace_path
 from tools.search.bm25 import BM25Index, correct_terms, tokenize
@@ -51,7 +51,7 @@ def search_workspace(
     if explicit_paths:
         paths = []
         for value in explicit_paths:
-            relative_path = Path(value.replace("/", "\\"))
+            relative_path = PurePosixPath(value.replace("\\", "/"))
             if {part.lower() for part in relative_path.parts} & EXCLUDED_PARTS:
                 raise PermissionError(
                     "Search paths cannot reference excluded environment directories."
