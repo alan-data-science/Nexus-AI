@@ -1,0 +1,9 @@
+{
+  "provider": "pretrained",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "fine_tuning_config_path": "configs/fine_tuning.json",
+  "checkpoint_path": "llm/checkpoints/tinystories.pt",
+  "max_new_tokens": 80,
+  "temperature": 0.8,
+  "top_k": 40
+}

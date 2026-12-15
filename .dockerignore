@@ -1,0 +1,10 @@
+.git
+.venv
+.venv-1
+**/__pycache__
+.pytest_cache
+frontend/node_modules
+frontend/dist
+memory/*.sqlite3*
+llm/checkpoints/*.pt
+fine_tuning/adapters/*

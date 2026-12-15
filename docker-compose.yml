@@ -1,0 +1,31 @@
+# docker compose up --build  ->  dashboard at http://localhost:8080
+#
+# Runtime data lives in named volumes, which Docker creates with the right
+# ownership for the container's non-root user. To use a model you trained
+# locally:  docker compose cp llm/checkpoints/tinystories.pt backend:/app/llm/checkpoints/
+services:
+  backend:
+    build: .
+    environment:
+      NEXUS_ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    volumes:
+      - nexus-memory:/app/memory
+      - nexus-checkpoints:/app/llm/checkpoints
+      - nexus-adapters:/app/fine_tuning/adapters
+      # Reuse locally cached Hugging Face models (never downloaded in the container).
+      - ${HF_HOME:-~/.cache/huggingface}:/home/nexus/.cache/huggingface:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  nexus-memory:
+  nexus-checkpoints:
+  nexus-adapters:

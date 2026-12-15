@@ -1,0 +1,49 @@
+NEXUS AI is a small educational language-model workshop. A language model
+learns patterns from sequences of tokens. In this first workshop, each byte in
+a UTF-8 text file is one token, and the model learns to predict the next byte.
+
+Training starts with a dataset and a fixed context window. The input contains
+the earlier bytes, and the target contains the following bytes. The model
+compares its predicted vocabulary scores with the targets using cross-entropy
+loss. Backpropagation computes gradients, and AdamW updates the parameters.
+
+A decoder transformer adds token embeddings to position embeddings. Causal
+self-attention lets each position use its own context and earlier positions,
+but never a future position. Feed-forward layers transform each position.
+Residual connections and layer normalization help the network learn.
+
+The training corpus is divided into separate training and validation portions.
+Training batches are sampled only from the training portion. Validation loss
+is measured without updating model weights. A lower validation loss can mean
+the model predicts this small held-out text more accurately, but it does not
+show that the model understands the world or can answer arbitrary questions.
+
+NEXUS checkpoints store a model configuration, learned weights, optimizer
+state, training step, and loss history. A checkpoint can be loaded for
+evaluation or text generation. Generated text is a sequence of sampled bytes;
+quality depends on the data, model size, and amount of training.
+
+Hardware affects how quickly experiments finish. A small model can run on a
+CPU, while a CUDA-enabled PyTorch installation may use a supported NVIDIA GPU.
+The installed software must expose CUDA before PyTorch can use the GPU. Keep
+batch size, context length, and model width modest on limited memory.
+
+Reliable experiments record their configuration and report their limitations.
+They do not silently download large datasets, claim untrained weights are
+trained, or mistake a lower training loss for general intelligence. This
+workshop is a learning tool for the mechanics of next-byte prediction.
+
+Repeatable practice helps learners understand the system. Change one setting,
+train again, compare training and validation loss, and inspect generated text.
+Keep the validation text separate from the training text. Save checkpoints in
+the ignored checkpoint directory, and share only the source and configuration.
+
+The byte tokenizer can encode every UTF-8 string without a vocabulary download.
+Some multi-byte characters use multiple tokens. Decoding an incomplete byte
+sequence replaces invalid fragments rather than crashing. The vocabulary has
+256 possible byte values, so the output layer remains small and fixed.
+
+This corpus describes its own purpose rather than presenting outside facts.
+It is a transparent smoke-test dataset, not a substitute for a curated,
+licensed, diverse corpus. Anyone expanding a later experiment should document
+the source, license, filtering steps, and intended use of each dataset.

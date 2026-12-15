@@ -1,0 +1,48 @@
+{
+  "environment": {
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.13.0+cu130",
+    "python": "3.13.12"
+  },
+  "decoding": [
+    {
+      "device": "cpu",
+      "model_parameters": 10720128,
+      "new_tokens": 512,
+      "uncached_tokens_per_second": 27.2,
+      "cached_tokens_per_second": 184.9,
+      "speedup": 6.79
+    },
+    {
+      "device": "cuda",
+      "model_parameters": 10720128,
+      "new_tokens": 512,
+      "uncached_tokens_per_second": 139.3,
+      "cached_tokens_per_second": 150.9,
+      "speedup": 1.08
+    }
+  ],
+  "architectures": [
+    {
+      "architecture": "GPT-2 style",
+      "config": "configs/tiny_gpt.json",
+      "parameters": 875520,
+      "steps": 300,
+      "train_seconds": 4.79,
+      "tokens_per_second": 80892.6,
+      "validation_loss": 2.5865,
+      "validation_perplexity": 13.283
+    },
+    {
+      "architecture": "LLaMA style",
+      "config": "configs/modern_gpt.json",
+      "parameters": 836736,
+      "steps": 300,
+      "train_seconds": 5.67,
+      "tokens_per_second": 55183.2,
+      "validation_loss": 2.52,
+      "validation_perplexity": 12.428
+    }
+  ]
+}

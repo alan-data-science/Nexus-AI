@@ -1,0 +1,10 @@
+{"instruction":"Explain what a token is in one sentence.","response":"A token is a piece of text, such as a character, word, or part of a word, that a language model processes."}
+{"instruction":"Why do we keep a validation split?","response":"A validation split measures model performance on examples not used for parameter updates, helping reveal overfitting."}
+{"instruction":"What does LoRA change during fine-tuning?","response":"LoRA freezes the original model weights and trains small low-rank adapter matrices in selected layers."}
+{"instruction":"Give one safe rule for saving files with an AI tool.","response":"Restrict file writes to an explicitly approved workspace and reject paths that resolve outside it."}
+{"instruction":"What is cross-entropy loss used for in next-token training?","response":"Cross-entropy measures how well the model's predicted next-token probabilities match the target tokens."}
+{"instruction":"Explain causal attention briefly.","response":"Causal attention lets each position use earlier tokens while masking future tokens."}
+{"instruction":"Why should a tiny sample corpus not be treated as a general assistant?","response":"A tiny corpus provides too little diverse evidence to support broad knowledge or reliable answers."}
+{"instruction":"What should an AI system do when it cannot verify a claim?","response":"It should state the uncertainty, avoid inventing a source, and explain what evidence is missing."}
+{"instruction":"Describe an optimizer update in simple terms.","response":"An optimizer uses gradients from the loss to adjust trainable model parameters."}
+{"instruction":"What does a model checkpoint contain?","response":"A checkpoint typically contains model weights and configuration, and may also include optimizer and training progress state."}

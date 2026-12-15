@@ -1,0 +1,15 @@
+{
+  "vocab_size": 256,
+  "max_seq_len": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "d_model": 128,
+  "d_ff": 352,
+  "dropout": 0.1,
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "position": "rope",
+  "tie_embeddings": true,
+  "bias": false,
+  "rope_theta": 10000.0
+}

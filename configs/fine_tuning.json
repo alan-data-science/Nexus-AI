@@ -1,0 +1,22 @@
+{
+  "model_name_or_path": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "dataset_path": "fine_tuning/datasets/sample_instructions.jsonl",
+  "output_dir": "fine_tuning/adapters/smollm2-nexus-lora",
+  "max_seq_len": 256,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "epochs": 10,
+  "max_steps": 20,
+  "learning_rate": 0.0002,
+  "validation_fraction": 0.15,
+  "seed": 1337,
+  "logging_steps": 1,
+  "eval_steps": 5,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": ["q_proj", "v_proj"],
+  "use_4bit": false,
+  "min_free_vram_mb": 1200,
+  "min_free_ram_mb": 1800
+}

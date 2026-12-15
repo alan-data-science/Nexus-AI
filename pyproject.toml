@@ -1,0 +1,18 @@
+[project]
+name = "nexus-ai"
+version = "0.2.0"
+description = "Educational LLM engineering platform: from-scratch GPT, LoRA fine-tuning, agents, API, dashboard."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".venv", ".venv-1", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]

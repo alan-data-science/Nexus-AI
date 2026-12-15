@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv*/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and local secrets
+*.log
+.env
+.env.*
+
+# Model weights and large data (never committed)
+*.pt
+*.pth
+*.safetensors
+*.bin
+datasets/*
+!datasets/.gitkeep
+!datasets/README.md
+!datasets/sample_corpus.txt
+llm/checkpoints/*
+!llm/checkpoints/.gitkeep
+fine_tuning/adapters/*
+!fine_tuning/adapters/.gitkeep
+
+# Local runtime data
+memory/*.sqlite3
+memory/*.sqlite3-*
+docs/generated/
